@@ -16,7 +16,7 @@ Principles:
 **Header:** BB avatar (opens settings: theme, goal, data link), an "as of" line (market open, or closed with the date of the last close), an SPY day pill, and refresh.
 
 **For You**
-1. Hero: Clubhouse Score ring with change vs yesterday (tap opens the breakdown); Today and This Week tiles with SPY alongside; a beta-aware headline ("You move about 1.7x SPY. Expected +1.9%, got +2.2%"); an EDGE sticker only when beta-adjusted excess is positive; distance from peak and YTD vs SPY.
+1. Hero: "Today" score ring, labeled Behind SPY, Ahead of SPY and so on, with change vs yesterday (tap opens Progress); Today and This Week tiles with SPY alongside; a beta-aware headline ("You move about 1.7x SPY. Expected +1.9%, got +2.2%"); an EDGE sticker only when beta-adjusted excess is positive; distance from peak and YTD vs SPY.
 2. "Your week" recap card (Friday 2pm CT through Sunday): week vs SPY, score change, best and worst names, number of trades, Friday memo from Weekly_Log, and a "Mark weekly review done" button that builds a streak.
 3. "Since your last check" strip, after 6+ hours away.
 4. You vs SPY chart: 1W, 1M, 3M, YTD and 1Y; y-axis; green or red fill between the lines; drag to read any day; VUG shown as a second number.
@@ -36,7 +36,7 @@ Principles:
 ## Key logic
 
 - **Holdings-based TWR** (`perf`): replays the trade log over daily closes in Hist_D. It auto-detects splits by comparing trade prices with history. It produces a daily index, a dollar value series and drawdown. Returns exclude cash flows.
-- **Clubhouse Score** = 50 + Today vs SPY ×1.5 (cap ±3) + 30D vs SPY ×1.2 (±12) + 90D vs SPY ×1 (±20) + goal pace YTD ×0.75 (±15), clamped 0 to 100. Goal pace = YTD excess minus goal × fraction of the year. Bands: 70+ Crushing it, 55+ Ahead, 45+ Even with SPY, 30+ Behind, below 30 Way behind.
+- **score** = 50 + Today vs SPY ×1.5 (cap ±3) + 30D vs SPY ×1.2 (±12) + 90D vs SPY ×1 (±20) + goal pace YTD ×0.75 (±15), clamped 0 to 100. Goal pace = YTD excess minus goal × fraction of the year. Bands: 70+ Crushing it, 55+ Ahead, 45+ Even with SPY, 30+ Behind, below 30 Way behind.
 - **Beta:** 60-day regression of daily portfolio returns on SPY.
 - **Start line** (default rule): 12% under cost; breakeven once up 15%; trailing 15% under price once up 30%.
 - **Rocket stages** (`rockets`): score = 30% nearness to 52W high, 25% 90D vs SPY, 20% 1Y vs SPY, 15% 30D vs SPY, 10% positive week. Stages: lift-off, ignition, orbit, extended, fading. Liquidity gate: $300M market cap and $5M traded a day. Exclusions (pending deals) come from Rocket_Picks P:Q.

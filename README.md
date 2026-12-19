@@ -1,6 +1,6 @@
 # BB Portfolio
 
-A personal app for your phone: Clubhouse Score, today and this week vs SPY, holdings, Rockets and market read, all live from your Google Sheet.
+A personal app for your phone: score, today and this week vs SPY, holdings, Rockets and market read, all live from your Google Sheet.
 
 ## What you're getting
 

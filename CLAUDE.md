@@ -6,7 +6,7 @@ Read these first: `docs/PRODUCT.md` (what the app is and why), `docs/DATA.md` (t
 
 ## What exists
 
-- `app/index.html`: the whole app in one file, vanilla JS and CSS, no build step. It already works: 4 tabs (For You, Holdings, Market, Progress), bottom sheets, dark/light/combo themes, the Clubhouse Score, charts in hand-written SVG.
+- `app/index.html`: the whole app in one file, vanilla JS and CSS, no build step. It already works: 4 tabs (For You, Holdings, Market, Progress), bottom sheets, dark/light/combo themes, the score, charts in hand-written SVG.
 - `app/manifest.webmanifest`, `app/sw.js`, icons: make it installable with "Add to Home Screen" and usable offline.
 - `app/demo-data.json`: demo data for local work and tests only. Brady's real tickers and percent moves, with dollar amounts scaled. **Git-ignored, never commit it.** It ships in Brady's zip; if it is missing, ask him for it.
 - `apps-script/Code.gs`: a Google Apps Script web app that lives inside Brady's Sheet and returns its data as JSON when given his private key. `?view=widget` returns a small summary for the widget.
@@ -61,9 +61,9 @@ Do these in order. Steps marked **Brady** need him.
 
 ## Working on the code
 
-- `index.html` is long. Sections are marked `/* ---------- name ---------- */`: data (loaders), model (`build`, `perf` TWR engine, `rockets`, `styleFn`, `badgesFn`, `todosFn`), score, time and freshness, small charts, derived, visits and weekly, views (`vHome`, `vHold`, `vMkt`, `vProg`, `holdSheet`, `scoreSheet`, `profile`), render and bind.
+- `index.html` is long. Sections are marked `/* ---------- name ---------- */`: data (loaders), model (`build`, `perf` TWR engine, `rockets`, `styleFn`, `badgesFn`, `todosFn`), score, time and freshness, small charts, derived, visits and weekly, views (`vHome`, `vHold`, `vMkt`, `vProg`, `holdSheet`, `rocketSheet`, `profile`), render and bind.
 - If you split it into files, use plain `<script src>` files in `app/js/` loaded in order (no modules bundler), keep the same globals, and keep `npm test` passing after each move. Do the split as its own commit before feature work.
-- State: `cfg` (settings, `bb.app.v1`), `ls` helpers over localStorage, keys `bb.journal`, `bb.reviews`, `bb.badges`, `bb.visit`, `bb.last`. Do not rename keys; that would wipe Brady's journal on his phone. If you must, migrate.
+- State: `cfg` (settings, `bb.app.v1`), `ls` helpers over localStorage, keys `bb.journal`, `bb.reviews`, `bb.badges`, `bb.visit`, `bb.last`, `bb.cache` (last live payload, shown instantly on open and when offline). Do not rename keys; that would wipe Brady's journal on his phone. If you must, migrate.
 - Times: market hours and "today" use America/Chicago (`ctNow`, `mktOpen`, holiday list `HOL`). Update `HOL` each year.
 - Design: deep green `#0E2B20` / `#14402F`, gold `#C9A85C`, up `#12955A`, down `#D63A2F`, Poppins with system fallback, 16px card radius, tap targets at least 44px, text at least 12px. Test at 390x844 in all three themes.
 - iOS notes: home-screen web apps get their own storage separate from Safari, so the Data link must be entered inside the installed app. Web push works on iOS 16.4+ only for installed home-screen apps and needs a push server; see the roadmap before building it.
