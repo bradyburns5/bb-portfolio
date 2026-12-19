@@ -1,0 +1,10 @@
+{
+  "name": "bb-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "node tools/smoke.mjs"
+  },
+  "devDependencies": {"playwright": "^1.48.0"}
+}

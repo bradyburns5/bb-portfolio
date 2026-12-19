@@ -1,0 +1,10 @@
+# Private: never commit holdings, keys or the Apps Script URL
+app/data.json
+app/demo-data.json
+*.local.json
+.env
+apps-script/.clasp.json
+.clasprc.json
+node_modules/
+.DS_Store
+tools/out/
