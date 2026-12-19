@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>BB Portfolio</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -36,8 +36,8 @@ a{color:inherit}
 [data-theme=light] .top{--hbg:#FFFFFF;color:var(--tx);border-bottom:1px solid var(--bd)}[data-theme=light] .tt small{color:var(--t3)}[data-theme=light] .ib{color:var(--t2)}
 [data-theme=light] .pill.g{background:#E3F4EA;border-color:#B8E2C9;color:#0F7A49}[data-theme=light] .pill.r{background:#FBE7E4;border-color:#F2C2BB;color:#A02A1F}
 .hgrid{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
-.ring{position:relative;width:150px;height:150px}
-.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring{position:relative;width:150px;display:flex;flex-direction:column;align-items:center}.ring>.dl{margin-top:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08)}[data-theme=light] .ring>.dl{background:var(--chip)}
+.ring .in{position:absolute;left:0;top:0;width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring .in small{font-size:9.5px;letter-spacing:.12em;font-weight:700;opacity:.75}.ring .in b{font-size:40px;font-weight:800;line-height:1}.ring .in em{font-style:normal;font-size:11.5px;font-weight:700;margin-top:2px}
 .stat{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 12px}
 [data-theme=light] .stat{background:var(--soft)}
@@ -81,7 +81,7 @@ a{color:inherit}
 .cc{flex:0 0 86%;scroll-snap-align:start;text-align:left;display:block}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:6px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--bd)}.dots i.on{background:var(--gold);width:16px;border-radius:3px}
 .br2{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:8px;align-items:center;padding:6px 0;font-size:13px;width:100%;text-align:left}
-.rw2{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid var(--bd);width:100%;text-align:left;font-size:13px}.rw2:first-child{border-top:0}
+.rw2 .sp svg{display:block;width:100%;height:30px}.rw2{display:grid;grid-template-columns:76px minmax(0,1fr) 92px;gap:10px;align-items:center;padding:10px 2px;border-top:1px solid var(--bd);width:100%;text-align:left;font-size:13px}.rw2:first-child{border-top:0}
 .mbars{display:flex;gap:4px;height:100px;align-items:stretch;margin:6px 0}.mbars div{flex:1;position:relative;border-bottom:0}.mbars div:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--bd)}.mbars span{position:absolute;left:15%;right:15%;border-radius:3px}.mbars small{position:absolute;bottom:-2px;left:0;right:0;text-align:center;font-size:10px;color:var(--t3)}
 .bdg.lk2{opacity:.5;border-style:dashed}
 body.lock{overflow:hidden}
@@ -118,7 +118,7 @@ label.fl{display:block;font-size:12px;font-weight:700;margin:10px 0 4px}
 textarea.ta{width:100%;min-height:64px;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;background:var(--bg);color:var(--tx);resize:vertical}
 .bet{flex-basis:88%}
 .br2.sb{grid-template-columns:118px minmax(0,1fr) 64px}
-html{background:#0E2B20}html[data-theme=light]{background:#FFFFFF}
+html{background:#0E2B20;touch-action:manipulation}*{touch-action:manipulation}.cap{position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--hbg,#0E2B20);z-index:21;pointer-events:none}[data-theme=light] .cap{--hbg:#FFFFFF}html[data-theme=light]{background:#FFFFFF}
 .splash{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--t3);font-size:12.5px;font-weight:600}
 .splash .mk{width:76px;height:76px;border-radius:18px;background:#0E2B20 url(icon-192.png) center/cover;box-shadow:0 6px 18px rgba(0,0,0,.25);animation:pl 1.6s ease-in-out infinite}
 @keyframes pl{50%{transform:scale(.94);opacity:.8}}
@@ -136,6 +136,7 @@ details.hw summary{list-style:none;cursor:pointer;min-height:44px;display:flex;a
 </style>
 </head>
 <body data-theme="combo">
+<div class="cap" aria-hidden="true"></div>
 <header class="top" id="top">
   <button class="av" id="avBtn" aria-label="Profile and settings">BB</button>
   <div class="tt"><b id="asof">BB Portfolio</b><small id="asof2">Loading your Sheet…</small></div>
@@ -367,8 +368,8 @@ function vHome(){
   const rows=M.H.filter(h=>h[k]!=null).map(h=>({...h,ex:h[k]-(M.spy[sk]||0),imp:k==='dP'?h.dU:(h.mkt-h.mkt/(1+h[k]/100)),stale:k==='dP'&&h.dP===0&&(M.spy.d||0)!==0}));
   const ahead=rows.filter(r=>r.ex>0).sort((a,b)=>b.imp-a.imp).slice(0,3),behind=rows.filter(r=>r.ex<=0&&!r.stale).sort((a,b)=>a.ex-b.ex).slice(0,3),stale=rows.filter(r=>r.stale);
   const fut=M.pulse.filter(e=>e.d>=new Date().toISOString().slice(0,10)),evs=UI.evAll?fut.slice(0,10):fut.slice(0,3);
-  const dlt=S.dPrev==null?'':'<span class="dl '+cl(S.dPrev)+'">'+(S.dPrev>0?'▲'+S.dPrev:S.dPrev<0?'▼'+Math.abs(S.dPrev):'No change')+' vs yesterday</span>';
-  return '<section class="hero'+(cfg.theme==='light'?'':' dk')+'"><div class="hgrid"><button class="ring" id="ringBtn" aria-label="Today\u2019s score '+S.s+', '+esc(S.band[0])+'. Opens Progress">'+ringSvg(S.s,S.band[1])+'<span class="in"><small>TODAY</small><b>'+S.s+'</b><em style="color:'+S.band[1]+'">'+esc(S.band[0])+'</em>'+dlt+'</span></button>'+
+  const dlt=S.dPrev==null?'':'<span class="dl '+cl(S.dPrev)+'">'+(S.dPrev>0?'▲ '+S.dPrev+' vs yesterday':S.dPrev<0?'▼ '+Math.abs(S.dPrev)+' vs yesterday':'Same as yesterday')+'</span>';
+  return '<section class="hero'+(cfg.theme==='light'?'':' dk')+'"><div class="hgrid"><button class="ring" id="ringBtn" aria-label="Today\u2019s score '+S.s+', '+esc(S.band[0])+'. Opens Progress">'+ringSvg(S.s,S.band[1])+'<span class="in"><small>TODAY</small><b>'+S.s+'</b><em style="color:'+S.band[1]+'">'+esc(S.band[0])+'</em></span>'+dlt+'</button>'+
   '<div style="display:flex;flex-direction:column;gap:8px"><div class="stat"><small>'+esc(sessLab(1))+'</small><b class="'+cl(M.dU)+'">'+fm(M.dU)+'</b><span class="'+cl(M.dP)+'">'+(M.dP>=0?'▲ ':'▼ ')+Math.abs(M.dP).toFixed(2)+'%</span> <span class="mut" style="font-weight:600">SPY '+fp(M.spy.d,2)+'</span></div>'+
   '<div class="stat"><small>THIS WEEK</small><b class="'+cl(M.wU)+'">'+fm(M.wU)+'</b><span class="'+cl(M.wP)+'">'+(M.wP>=0?'▲ ':'▼ ')+Math.abs(M.wP).toFixed(1)+'%</span> <span class="mut" style="font-weight:600">SPY '+fp(M.spy.r7)+'</span></div></div></div>'+
   '<div class="hl">'+(ed>.3?'<span class="stk">EDGE '+fpt(ed)+'</span>':'')+'<span>'+esc(headline())+'</span></div><div class="risk">'+(R&&R.dd!=null?'<span>'+Math.abs(R.dd).toFixed(1)+'% below your peak</span> · ':'')+'<span>YTD '+fp((M.win.YTD||{}).p)+' vs SPY '+fp((M.win.YTD||{}).b)+'</span></div></section>'+
@@ -413,7 +414,7 @@ function vHold(){
   '<div class="sec"><div class="card"><div class="ch"><h2>Where each holding sits</h2><span class="mut" style="font-size:12px">bubble area = weight</span></div>'+quad(q)+'<p class="mut" style="font-size:12px;margin:4px 0 0">Top right leads SPY on both 30 and 90 days; bottom left is the review list. Dashed rings sit past the edge and show their real number. Faded bubbles are core ETFs.'+(miss.length?' Not shown (under 90 days of history): '+esc(miss.join(', '))+'.':'')+'</p></div></div>'+
   (warn.length?'<div class="sec"><div class="card"><div class="ch"><h2>Concentration check</h2></div>'+warn.map(w=>'<div class="todo" style="grid-template-columns:22px minmax(0,1fr)"><span style="color:var(--goldt);font-weight:800">!</span><p style="margin:0;font-size:13px;color:var(--tx)">'+esc(w)+'</p></div>').join('')+'<div class="mut" style="font-size:12px;margin-top:4px">Themes: '+thv.slice(0,5).map(([g,v])=>esc(g)+' '+v.toFixed(0)+'%').join(' · ')+'</div></div></div>':'')+
   '<div class="sec"><div class="chips" id="hsort">'+[['day','Biggest $ movers'],['w','By weight'],['90','90-day winners']].map(([v,l])=>'<button data-s="'+v+'" class="'+(k===v?'on':'')+'">'+l+'</button>').join('')+'</div></div>'+
-  '<div class="sec"><div class="card" style="padding:4px 12px">'+(()=>{const mx=Math.max(1,...H.map(h=>Math.abs(val(h)??0)));return H.map(h=>{const v=val(h),bw=v==null?0:Math.abs(v)/mx*(k==='w'?100:50),pos=(v??0)>=0,e=earnings(h.t,21);return '<button class="rw2" data-tk="'+esc(h.t)+'"><span><b>'+esc(h.t)+'</b>'+(e?' <span class="ebadge">E</span>':'')+'<br><span class="mut" style="font-size:11.5px">'+fv(h.mkt)+'</span></span><span class="bar" style="height:10px">'+(k==='w'?'<i style="left:0;width:'+bw+'%;background:var(--acc)"></i>':'<i style="'+(pos?'left:50%':'right:50%')+';width:'+bw+'%;background:'+(pos?'var(--up)':'var(--dn)')+'"></i><i style="left:50%;width:1px;background:var(--t3);opacity:.5"></i>')+'</span><span style="text-align:right"><b class="'+(k==='w'?'':cl(v))+'">'+(k==='w'?h.w.toFixed(1)+'%':fp(v))+'</b><br><span class="mut" style="font-size:11.5px">'+(k==='day'?fm(h.dU):k==='90'?'vs SPY '+fpt(v==null?null:v-(sp.r90||0)):fp(h.dP)+' '+esc(sessLab()))+'</span></span></button>'}).join('')})()+'</div><div class="mut" style="font-size:11.5px;padding:6px 4px">E = earnings in the next 3 weeks.</div></div>';
+  '<div class="sec"><div class="mut" style="font-size:11.5px;font-weight:600;margin:0 4px 6px">Charts show the last '+(k==='90'?'3 months':'month')+'; green if up over that time. Tap a row for details.</div><div class="card" style="padding:4px 12px">'+(()=>{const mx=Math.max(1,...H.map(h=>Math.abs(val(h)??0)));return H.map(h=>{const v=val(h),bw=v==null?0:Math.abs(v)/mx*(k==='w'?100:50),pos=(v??0)>=0,e=earnings(h.t,21);return '<button class="rw2" data-tk="'+esc(h.t)+'"><span><b>'+esc(h.t)+'</b>'+(e?' <span class="ebadge">E</span>':'')+'<br><span class="mut" style="font-size:11.5px">'+fv(h.mkt)+'</span></span>'+(()=>{const sp2=spark(tser(h.t,k==='90'?64:22),200,30);return sp2?'<span class="sp">'+sp2.replace('width="200" height="30"','preserveAspectRatio="none"')+'</span>':'<span class="bar" style="height:10px">'+(k==='w'?'<i style="left:0;width:'+bw+'%;background:var(--acc)"></i>':'<i style="'+(pos?'left:50%':'right:50%')+';width:'+bw+'%;background:'+(pos?'var(--up)':'var(--dn)')+'"></i>')+'</span>'})()+'<span style="text-align:right"><b class="'+(k==='w'?'':cl(v))+'">'+(k==='w'?h.w.toFixed(1)+'%':fp(v))+'</b><br><span class="mut" style="font-size:11.5px">'+(k==='day'?fm(h.dU):k==='90'?'vs SPY '+fpt(v==null?null:v-(sp.r90||0)):fp(h.dP)+' '+esc(sessLab()))+'</span></span></button>'}).join('')})()+'</div><div class="mut" style="font-size:11.5px;padding:6px 4px">E = earnings in the next 3 weeks.</div></div>';
 }
 const STG=[['lift','Lift-off','Buy zone','#12955A'],['ign','Ignition','Watch: starter on a breakout','#C9A85C'],['orbit','In orbit','Hold winners, add on dips','#14402F'],['ext','Extended','Don\u2019t chase, wait','#B08D4C'],['fade','Fading','Avoid or exit','#D63A2F']];
 const THEME={VUG:'Core ETFs',QQQ:'Core ETFs',AVGO:'Semis and AI infra',SKHY:'Semis and AI infra',NBIS:'Semis and AI infra',MU:'Semis and AI infra',ANT:'AI platforms',VRT:'Power and grid',PWR:'Power and grid',GEV:'Power and grid',RKLB:'Space',IOT:'Software',APP:'Software',SPGI:'Financial data',MKTX:'Financial data',TSLA:'Autos and robotics',GRAB:'EM consumer'};
@@ -458,9 +459,9 @@ function vMkt(){
   const pipe=STG.map(([k,l,a,c])=>{const L=M.rk.filter(x=>x.st===k);const B=L.filter(x=>bets.has(x.t)),O=L.filter(x=>!bets.has(x.t)).sort((p,q)=>q.sc-p.sc).slice(0,UI.pipe?4:2);if(!B.length&&!O.length)return '';
     return '<div class="stage" style="border-color:'+c+'"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>'+l+' <span class="mut" style="font-size:12px">'+L.length+'</span></b><span style="font-size:11px;font-weight:800;color:'+c+';text-transform:uppercase;letter-spacing:.04em">'+a+'</span></div>'+B.concat(O).map(x=>'<button data-tk="'+esc(x.t)+'" style="display:flex;width:100%;text-align:left;justify-content:space-between;padding:9px 4px;border-top:1px solid var(--bd);font-size:13px'+(bets.has(x.t)?';background:rgba(201,168,92,.14)':'')+'"><span><b>'+(bets.has(x.t)?'★ ':'')+esc(x.t)+'</b> <span class="mut" style="font-size:12px">30D '+fp(x.e30,0)+' · 90D '+fp(x.e90,0)+'</span></span><b>'+x.sc+'</b></button>').join('')+'</div>'}).join('');
   const unst=M.picks.filter(p=>!(rk.get(p.t)||{}).st).map(p=>p.t),leadSec=HM[0],lagSec=HM[HM.length-1];
-  return '<section class="hero dk" style="padding-top:14px'+(cfg.theme==='light'?';background:linear-gradient(180deg,#0E2B20,#123A2B);color:#F4EFE3;border-bottom:3px solid #C9A85C':'')+'"><div class="lab" style="color:#E3C77E">HOW THE MARKET IS TRENDING</div><div style="font-size:24px;font-weight:800;margin:2px 0 6px">SPY: '+esc(S.tr||'—')+'</div>'+
+  return '<section class="hero dk" style="padding-top:14px'+(cfg.theme==='light'?';background:linear-gradient(180deg,#0E2B20,#123A2B);color:#F4EFE3;border-bottom:3px solid #C9A85C':'')+'"><div class="lab" style="color:#E3C77E">HOW THE MARKET IS TRENDING</div><div style="font-size:24px;font-weight:800;margin:2px 0 2px">SPY: '+esc(S.tr||'—')+'</div><div style="font-size:12px;color:#C9D4CC;margin-bottom:6px">Last 60 weeks (about 14 months), one point per week'+(()=>{const a=S.S,c=n=>a.length>n?(a[a.length-1]/a[a.length-1-n]-1)*100:null,f=v=>v==null?'':'<b style="color:'+(v>=0?'#7FE0AC':'#F7A093')+'">'+fp(v)+'</b>';return a.length>52?'<br>SPY 3 months '+f(c(13))+' · 6 months '+f(c(26))+' · 1 year '+f(c(52)):''})()+'</div>'+
   (S.S.length?lineSvg([{a:S.S.slice(-60),c:'#F4EFE3'},{a:S.S.slice(-60).map((v,i)=>{const j=S.S.length-60+i;return j>=39?S.S.slice(j-39,j+1).reduce((p,q)=>p+q,0)/40:null}),c:'#C9A85C',d:'5 4',w:1.6}],340,100,{axis:1,fmt:v=>'$'+v,label:'SPY weekly with 40-week average'}):'')+
-  '<div style="font-size:13px;margin-top:6px;font-weight:700">'+esc(trCall)+'</div><div style="font-size:11.5px;color:#A9BAB0;margin-top:2px">Gold dashes: 40-week average. The call changes after 2 weekly closes agree.</div>'+
+  '<div style="font-size:13px;margin-top:6px;font-weight:700">'+esc(trCall)+'</div><div style="font-size:11.5px;color:#A9BAB0;margin-top:2px">Gold dashes: 40-week average (about 200 days). Uptrend = above a rising 40-week line. The call changes after 2 weekly closes agree.</div>'+
   '<div class="glance"><div><small>TREND</small><b style="color:'+(trUp?'#7FE0AC':'#F7A093')+'">'+esc(S.tr||'—')+'</b></div><div><small>MACRO</small><b style="color:'+(tw>=MC.length/2?'#7FE0AC':'#F7A093')+'">'+tw+' of '+MC.length+' tailwinds</b></div><div><small>STYLE</small><b style="color:#E3C77E">'+(win.length?esc(win[0])+' leads':'No leader')+'</b></div></div></section>'+
   '<div class="sec"><div class="card"><div class="ch"><h2>Where money is going</h2><span class="mut" style="font-size:12px">vs SPY, pts</span></div>'+
   '<div class="seg" id="hmG">'+['Sectors','Themes','International'].map(g=>'<button data-g="'+g+'" class="'+(hmG===g?'on':'')+'">'+g+'</button>').join('')+'</div><div class="chips" id="hmN" style="margin-top:8px">'+[[1,'1 week'],[4,'1 month'],[13,'3 months'],[26,'6 months']].map(([n,l])=>'<button data-n="'+n+'" class="'+(hmN===n?'on':'')+'">'+l+'</button>').join('')+'</div>'+
