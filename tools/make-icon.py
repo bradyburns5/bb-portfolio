@@ -77,7 +77,7 @@ def main():
     variant = sys.argv[3] if len(sys.argv) > 3 else 'serif'
     img, h = leather()
     if variant == 'sans':
-        lines = [('BB', ImageFont.truetype(font, 150), 175, 26), ('PORTFOLIO', ImageFont.truetype(font, 40), 50, 14)]
+        lines = [('BB', ImageFont.truetype(font, 174), 202, 30), ('PORTFOLIO', ImageFont.truetype(font, 47), 58, 16)]
     else:
         big = ImageFont.truetype(font, 136)
         try:
